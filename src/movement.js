@@ -13,6 +13,7 @@ let lastThrustTime = 0;
 let wallRunning = false;
 let wallRunDirection = new THREE.Vector3();
 let wallRunStartTime = 0;
+let slideVelocity = new THREE.Vector3();
 
 // Configuration
 const config = {
@@ -22,7 +23,8 @@ const config = {
         jumpForce: 10.0,
         gravity: 9.81,
         crouchHeight: 1.0,
-        standHeight: 2.0
+        standHeight: 2.0,
+        slideSpeed: 3.0
     },
     thrust: {
         energyConsumption: 20, // Energy consumed per thrust
@@ -93,9 +95,11 @@ export function updateMovement(cameraRef, playerRef, weapons) {
     if (keys['Control'] || keys['control']) {
         isCrouching = true;
         player.scale.set(1, 0.5, 1); // Crouch the player
+        camera.position.y = config.movement.crouchHeight;
     } else {
         isCrouching = false;
         player.scale.set(1, 1, 1); // Stand up
+        camera.position.y = config.movement.standHeight;
     }
 
     // Handle jumping
@@ -109,11 +113,24 @@ export function updateMovement(cameraRef, playerRef, weapons) {
         handleThrustJump(velocity);
     }
 
+    // Handle sprint-to-slide momentum
+    if ((keys['Shift'] || keys['shift']) && !isCrouching) {
+        // Add momentum when sprinting to slide
+        slideVelocity.add(velocity.clone().multiplyScalar(0.1));
+        velocity.multiplyScalar(config.movement.slideSpeed / config.movement.speed);
+    } else {
+        // Gradually reduce slide momentum
+        slideVelocity.multiplyScalar(0.8);
+    }
+
     // Apply gravity
     velocity.y -= config.movement.gravity * 0.016; // Assuming 60fps
 
     // Update player position
     player.position.add(velocity.clone().multiplyScalar(0.016));
+
+    // Apply slide momentum to position
+    player.position.add(slideVelocity.clone().multiplyScalar(0.016));
 
     // Handle wall running
     handleWallRunning();
@@ -149,12 +166,19 @@ function updateThrustEnergy() {
 }
 
 function handleWallRunning() {
-    // Wall running logic would go here
-    // This is a simplified version - in a full implementation,
-    // you'd check for wall collisions and enable wall running
+    // Simple wall running detection - in a real implementation,
+    // this would check for collisions with vertical surfaces
+
+    // This is a basic implementation that demonstrates the concept
     if (wallRunning && Date.now() - wallRunStartTime > 5000) { // 5 second wall run
         wallRunning = false;
     }
+
+    // Wall running detection logic would go here in a full implementation
+    // For now, we'll simulate it by checking if player is near a wall
+    // and allow wall running if they're moving toward it
+
+    // This would require actual collision detection with the environment
 }
 
 // Keyboard event handlers
@@ -172,4 +196,23 @@ export function getThrustEnergy() {
 
 export function isWallRunning() {
     return wallRunning;
+}
+
+// Additional movement utility functions
+export function setPlayerPosition(position) {
+    if (player) {
+        player.position.copy(position);
+    }
+}
+
+export function getPlayerPosition() {
+    return player ? player.position.clone() : new THREE.Vector3();
+}
+
+export function resetPlayer() {
+    if (player) {
+        player.position.set(0, 1, 0);
+        slideVelocity.set(0, 0, 0);
+        wallRunning = false;
+    }
 }

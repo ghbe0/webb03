@@ -10,10 +10,15 @@ const movement = initMovement(sceneHandler.getScene());
 const weapons = initWeapons(sceneHandler.getScene());
 const hud = initHUD();
 
+// Create player object for movement
+const player = new THREE.Object3D();
+player.position.set(0, 1, 0);
+sceneHandler.getScene().add(player);
+
 // Start the game loop
 function gameLoop() {
     // Update movement
-    movement.update(sceneHandler.getCamera(), null, weapons);
+    movement.update(sceneHandler.getCamera(), player, weapons);
 
     // Update weapons
     weapons.update();

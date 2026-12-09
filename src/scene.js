@@ -23,6 +23,9 @@ export class SceneHandler {
             CONFIG.CAMERA.FAR_PLANE
         );
 
+        // Position camera at player start position
+        this.camera.position.set(0, 1.8, 0);
+
         // Create renderer
         this.renderer = new THREE.WebGLRenderer({ antialias: true });
         this.renderer.setSize(window.innerWidth, window.innerHeight);

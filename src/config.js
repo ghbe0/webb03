@@ -10,7 +10,8 @@ export const CONFIG = {
         AIR_FRICTION: 0.95,
         STEP_SIZE: 0.5,
         CROUCH_HEIGHT: 0.9,
-        STAND_HEIGHT: 1.8
+        STAND_HEIGHT: 1.8,
+        SLIDE_SPEED: 3.0
     },
 
     // Thrust settings

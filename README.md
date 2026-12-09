@@ -69,6 +69,25 @@ webbo3/
 
 The project is configured for deployment to GitHub Pages. The build process creates a production-ready bundle in the `dist/` directory.
 
+### GitHub Pages Setup
+1. Enable GitHub Pages in your repository settings
+2. Set the source to "GitHub Actions" 
+3. The workflow will automatically build and deploy on pushes to the main branch
+
+### Build Process
+```bash
+# Install dependencies
+npm install
+
+# Development server
+npm run dev
+
+# Production build
+npm run build
+```
+
+The built files will be in the `dist/` directory and automatically deployed to GitHub Pages.
+
 ## License
 
 MIT License

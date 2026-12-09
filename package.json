@@ -24,5 +24,9 @@
     "black-ops-3"
   ],
   "author": "Black Ops 3 Web Remake Team",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/[username]/[repository-name].git"
+  }
 }
