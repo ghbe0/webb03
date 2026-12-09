@@ -1,0 +1,28 @@
+{
+  "name": "black-ops-3-web",
+  "version": "1.0.0",
+  "description": "Web browser remake of Call of Duty: Black Ops 3 using Three.js and WebGL",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "serve .",
+    "build": "webpack --mode production",
+    "dev": "webpack serve --mode development"
+  },
+  "dependencies": {
+    "three": "^0.144.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0",
+    "webpack": "^5.75.0",
+    "webpack-cli": "^5.0.1",
+    "webpack-dev-server": "^6.2.1"
+  },
+  "keywords": [
+    "threejs",
+    "webgl",
+    "game-engine",
+    "black-ops-3"
+  ],
+  "author": "Black Ops 3 Web Remake Team",
+  "license": "MIT"
+}
