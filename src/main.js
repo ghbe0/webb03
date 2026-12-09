@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import { SceneHandler } from './scene.js';
 import { initMovement } from './movement.js';
 import { initWeapons } from './weapons.js';
