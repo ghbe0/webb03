@@ -5,7 +5,7 @@
   "main": "src/main.js",
   "scripts": {
     "start": "serve .",
-    "build": "webpack --mode production",
+    "build": "npx webpack --mode production",
     "dev": "webpack serve --mode development"
   },
   "dependencies": {
