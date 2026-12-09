@@ -90,4 +90,4 @@ The built files will be in the `dist/` directory and automatically deployed to G
 
 ## License
 
-MIT License
+MIT LicenseForce rebuild
